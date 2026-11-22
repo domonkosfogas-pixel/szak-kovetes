@@ -1394,8 +1394,11 @@ $app.addEventListener('keydown', (ev) => {
       S.session = session;
       if (restore) { S.view = restore.view || 'day'; S.day = restore.day || null; }
     } else {
-      S.session = loadSession();
-      if (!S.session) { await startLogin(); return; }
+      // Minden megnyitáskor az Orchardtól kérdezzük meg, ki van belépve – soha nem használunk
+      // korábban eltárolt belépést, mert ugyanazon az eszközön közben más is beléphetett.
+      store.del('szak_session');
+      await startLogin();
+      return;
     }
     S.profile = S.session.profile;
     renderSplash('Adatok betöltése…');
