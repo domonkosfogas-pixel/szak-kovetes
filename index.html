@@ -196,6 +196,80 @@
   .cbx.optday { border-style: dashed; border-color: #b0b0b0; }
   .tbl-legend { max-width: 760px; margin: 1rem auto 0; padding: 0 1rem; }
 
+  /* ---------- barátok ---------- */
+  .tab { position: relative; }
+  .dotnew { position: absolute; top: .55rem; margin-left: .3rem; width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: inline-block; }
+  .fhead { display: flex; align-items: baseline; justify-content: space-between; margin: .25rem 0 .5rem; }
+  .fhead h1, .fname { font-family: var(--mono); text-transform: uppercase; letter-spacing: .04em; font-size: 1.35rem; margin: 0; }
+  .fname { margin: .25rem 0 .75rem; }
+  .block { margin-bottom: 1.25rem; }
+  .muted { color: var(--grey); font-size: .88rem; margin: .5rem 0; }
+  .center-text { text-align: center; margin-top: 1rem; }
+  .textbtn { font-size: .85rem; color: var(--grey); text-decoration: underline; text-underline-offset: 3px; padding: .3rem 0; }
+  .textbtn:hover { color: var(--orange); }
+  .btn.small { padding: .45rem .75rem; font-size: .7rem; }
+  .btns { display: inline-flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+  .card { border: 1px solid var(--line); border-top: 4px solid var(--black); padding: .9rem 1rem; margin-bottom: .75rem; }
+  .card.incoming { border-top-color: var(--orange); background: var(--orange-soft); }
+  .card-head { display: flex; align-items: center; gap: .75rem; }
+  .card-head .name { flex: 1; font-weight: 700; font-size: 1.05rem; text-align: left; }
+  .linkbtn:hover { color: var(--orange); }
+  .linkbtn span { color: var(--orange); }
+  .card-foot { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; justify-content: space-between; margin-top: .75rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+  .card.incoming .card-foot { border-top-color: #f3d3c2; }
+  .rings { display: flex; gap: .45rem; flex-wrap: wrap; margin-top: .7rem; }
+  .ringwrap { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-width: 42px; }
+  .ringwrap small { font-family: var(--mono); font-size: .62rem; color: var(--grey); }
+  .ring { width: 40px; height: 40px; border-radius: 50%; position: relative; display: grid; place-items: center;
+          background: conic-gradient(var(--orange) calc(var(--p) * 1%), #e6e6e6 0); }
+  .ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #fff; }
+  .ring span { position: relative; font-family: var(--mono); font-weight: 700; font-size: .8rem; }
+  .ring.future { background: none; border: 2px dashed #d0d0d0; }
+  .ring.future::before { display: none; }
+  .ring.future span { color: #bdbdbd; }
+  .ring.full { background: var(--orange); }
+  .ring.full::before { background: var(--orange); }
+  .ring.full span { color: #fff; }
+  .ring.cur { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--black); }
+  .ring.sel { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orange); }
+  button.ring:hover { transform: scale(1.06); }
+  .rings.big .ring { width: 50px; height: 50px; }
+  .rings.big .ring::before { inset: 6px; }
+  .rings.big .ringwrap { min-width: 52px; }
+  .switch { display: inline-flex; align-items: center; gap: .55rem; font-size: .88rem; text-align: left; }
+  .switch .track { width: 40px; height: 22px; border-radius: 11px; background: #cfcfcf; position: relative; flex: none; transition: background .15s; }
+  .switch .track::after { content: ''; position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .switch[aria-checked="true"] .track { background: var(--orange); }
+  .switch[aria-checked="true"] .track::after { left: 21px; }
+  .searchrow { display: flex; gap: .5rem; }
+  .searchrow input { flex: 1; min-width: 0; padding: .65rem .7rem; border: 1px solid #bdbdbd; }
+  .searchrow input:focus { border-color: var(--orange); outline: none; }
+  .share-default { margin: .6rem 0 .25rem; }
+  .result { display: flex; align-items: center; gap: .75rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
+  .result .name { flex: 1; font-weight: 500; }
+  .result .name small { display: block; color: var(--grey); font-weight: 400; font-size: .78rem; }
+  .note { font-size: .82rem; color: var(--grey); background: var(--soft); padding: .75rem 1rem; border-left: 4px solid var(--grey-2); margin: 1rem 0 0; }
+  .backlink { font-family: var(--mono); font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; padding: .4rem 0; margin-bottom: .25rem; }
+  .backlink:hover { color: var(--orange); }
+  .weekhead.left { text-align: left; margin: 1.25rem 0 .75rem; }
+  .weekhead.left h2 { margin: 0; font-size: 1.15rem; }
+  .weekhead.left p { margin: .1rem 0 0; font-family: var(--mono); font-size: .75rem; color: var(--grey); }
+  .grid thead th.sel { box-shadow: inset 0 -3px 0 var(--orange); }
+  .grid thead th.sel button b { color: var(--orange); }
+  .grid thead b.dim { display: block; color: #c4c4c4; font-size: .9rem; }
+  .fday { margin-top: 1.25rem; border-top: 4px solid var(--orange); padding-top: .75rem; }
+  .fday h3 { margin: 0 0 .5rem; font-size: 1.05rem; }
+  .daylist { list-style: none; margin: 0; padding: 0; }
+  .daylist > li { display: flex; gap: .65rem; padding: .55rem 0; border-bottom: 1px solid var(--line); }
+  .daylist .mark { width: 22px; height: 22px; flex: none; display: grid; place-items: center; font-size: .8rem; font-weight: 700; color: #fff; background: var(--orange); }
+  .daylist li.off .mark { background: none; border: 2px solid #d6d6d6; color: #bdbdbd; }
+  .daylist li.off b { color: var(--grey); font-weight: 500; }
+  .daylist ul { margin: .3rem 0 0; padding-left: 1.1rem; font-size: .9rem; }
+  .daylist ul li { margin: .15rem 0; }
+  .daylist ul li::marker { color: var(--orange); }
+  .tab { letter-spacing: .06em; }
+  @media (max-width: 400px) { .tab { font-size: .68rem; letter-spacing: .03em; } }
+
   /* ---------- felugró választó (táblázatból) ---------- */
   body.noscroll { overflow: hidden; }
   .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 40; display: flex; align-items: flex-end; justify-content: center; }
@@ -353,6 +427,17 @@ async function api(path, { method = 'GET', body, prefer } = {}) {
   return text ? JSON.parse(text) : null;
 }
 
+// Lapozó lekérés: a Supabase egyszerre legfeljebb 1000 sort ad vissza
+async function apiAll(path) {
+  const out = [];
+  for (let off = 0; ; off += 1000) {
+    const rows = await api(path + '&order=id&limit=1000&offset=' + off);
+    out.push(...rows);
+    if (rows.length < 1000) return out;
+  }
+}
+const rpc = (fn, args = {}) => api('rpc/' + fn, { method: 'POST', body: args });
+
 const DB = {
   async loadAll() {
     if (DEMO) return demoLoad();
@@ -371,8 +456,35 @@ const DB = {
     if (!settings.length) throw new Error('Nincs beállítva a kihívás (' + CONFIG.CHALLENGE_ID + ').');
     const st = settings[0];
     const end = addDays(st.start_date, st.days - 1);
-    const entries = await api('entries?select=id,day,task_key,option_id,custom_text&day=gte.' + st.start_date + '&day=lte.' + end);
+    // csak a saját pipák (a megosztó barátokéit is látnánk, azokat a Barátok fül tölti be)
+    const entries = await apiAll('entries?select=id,day,task_key,option_id,custom_text&user_id=eq.' + encodeURIComponent(S.profile.id) +
+      '&day=gte.' + st.start_date + '&day=lte.' + end);
     return { settings: st, tasks, options, entries };
+  },
+  async friendEntries(friendId) {
+    if (DEMO) return demoFriendEntries(friendId);
+    const end = lastDay();
+    return apiAll('entries?select=id,day,task_key,option_id,custom_text&user_id=eq.' + encodeURIComponent(friendId) +
+      '&day=gte.' + S.settings.start_date + '&day=lte.' + end);
+  },
+  async friends() { return DEMO ? DEMO_FRIENDS.map(f => ({ ...f })) : rpc('friend_list'); },
+  async search(q) { return DEMO ? demoSearch(q) : rpc('search_profiles', { q }); },
+  async request(target, share) { return DEMO ? demoRequest(target, share) : rpc('request_friend', { target, share }); },
+  async respond(fid, accept, share) { return DEMO ? demoRespond(fid, accept, share) : rpc('respond_friend', { fid, accept, share }); },
+  async setShare(fid, share) {
+    if (DEMO) { const f = DEMO_FRIENDS.find(x => x.friendship_id === fid); if (f) f.i_share = share; return; }
+    return rpc('set_share', { fid, share });
+  },
+  async removeFriend(fid) {
+    if (DEMO) { const i = DEMO_FRIENDS.findIndex(x => x.friendship_id === fid); if (i >= 0) DEMO_FRIENDS.splice(i, 1); return; }
+    return rpc('remove_friend', { fid });
+  },
+  async setName(name) {
+    if (DEMO) return { ...S.profile, display_name: name };
+    const res = await api('profiles?id=eq.' + encodeURIComponent(S.profile.id) + '&select=id,display_name,is_admin',
+      { method: 'PATCH', body: { display_name: name }, prefer: 'return=representation' });
+    if (!res || !res.length) throw new Error('A név mentése nem sikerült.');
+    return res[0];
   },
   async add(row) {
     if (DEMO) return { id: ++demoSeq, option_id: null, custom_text: null, ...row };
@@ -418,6 +530,59 @@ function demoLoad() {
   return { settings, tasks: DEMO_DATA.tasks, options: DEMO_DATA.options, entries };
 }
 
+// demó barátok
+const DEMO_FRIENDS = [
+  { friendship_id: 1, friend_id: 'f1', friend_name: 'Kovács Péter',  status: 'accepted', incoming: false, i_share: true,  they_share: true },
+  { friendship_id: 2, friend_id: 'f2', friend_name: 'Szabó Márton',  status: 'accepted', incoming: false, i_share: true,  they_share: true },
+  { friendship_id: 3, friend_id: 'f3', friend_name: 'Tóth Gergely',  status: 'accepted', incoming: false, i_share: false, they_share: false },
+  { friendship_id: 4, friend_id: 'f4', friend_name: 'Nagy Bálint',   status: 'pending',  incoming: true,  i_share: false, they_share: false },
+  { friendship_id: 5, friend_id: 'f5', friend_name: 'Horváth Ádám',  status: 'pending',  incoming: false, i_share: true,  they_share: false },
+];
+const DEMO_MEMBERS = [['f1', 'Kovács Péter'], ['f2', 'Szabó Márton'], ['f3', 'Tóth Gergely'], ['f4', 'Nagy Bálint'], ['f5', 'Horváth Ádám'],
+  ['f6', 'Kiss Benedek'], ['f7', 'Varga Levente'], ['f8', 'Molnár Bence'], ['f9', 'Farkas Dávid']];
+let demoFid = 10;
+function demoFriendEntries(id) {
+  const rate = { f1: .92, f2: .6 }[id] ?? .75;
+  let seed = id.charCodeAt(1) * 7919;
+  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const out = [], start = S.settings.start_date, opts = (k) => DEMO_DATA.options.filter(o => o.task_key === k);
+  for (let i = 0; i < diffDays(todayYmd(), start); i++) {
+    const d = addDays(start, i), wd = isoWeekday(d);
+    const add = (task_key, extra = {}) => out.push({ id: ++demoSeq, day: d, task_key, option_id: null, custom_text: null, ...extra });
+    for (const k of ['elmelkedes', 'ima', 'alkoholmentes']) if (rnd() < rate) add(k);
+    if (wd >= 3 && wd <= 5 && rnd() < rate) add('husmentes');
+    for (const k of ['lelki', 'kapcsolati', 'teremtesvedelem']) if (rnd() < rate) add(k, { option_id: opts(k)[Math.floor(rnd() * opts(k).length)].id });
+    if (wd === 5 && rnd() < rate) add('hidegzuhany');
+    if (wd === 6 && rnd() < rate) add('digitalis_bojt');
+    if ((wd === 1 || wd === 3 || wd === 5) && rnd() < rate) add('edzes');
+    if (wd === 2 && rnd() < rate) add('szaktars_hivas');
+    if (wd === 7 && rnd() < rate) add('kozos_ima');
+  }
+  if (id === 'f1') out.push({ id: ++demoSeq, day: addDays(start, 1), task_key: 'kapcsolati', option_id: null, custom_text: 'Bevásároltam a szomszéd néninek.' });
+  return out;
+}
+function demoSearch(q) {
+  q = q.trim().toLowerCase();
+  if (q.length < 2) return [];
+  return DEMO_MEMBERS.filter(([, n]) => n.toLowerCase().includes(q)).map(([id, n]) => {
+    const f = DEMO_FRIENDS.find(x => x.friend_id === id);
+    return { id, display_name: n, relation: f ? f.status : null };
+  });
+}
+function demoRequest(target, share) {
+  const f = DEMO_FRIENDS.find(x => x.friend_id === target);
+  if (f) { if (f.incoming) { f.status = 'accepted'; f.incoming = false; f.i_share = share; f.they_share = true; } return f.friendship_id; }
+  const m = DEMO_MEMBERS.find(([id]) => id === target);
+  DEMO_FRIENDS.push({ friendship_id: ++demoFid, friend_id: target, friend_name: m ? m[1] : '?', status: 'pending', incoming: false, i_share: share, they_share: false });
+  return demoFid;
+}
+function demoRespond(fid, accept, share) {
+  const i = DEMO_FRIENDS.findIndex(x => x.friendship_id === fid);
+  if (i < 0) return;
+  if (!accept) { DEMO_FRIENDS.splice(i, 1); return; }
+  Object.assign(DEMO_FRIENDS[i], { status: 'accepted', incoming: false, i_share: share, they_share: true });
+}
+
 // =====================================================================
 //  ÁLLAPOT ÉS SZÁMÍTÁSOK
 // =====================================================================
@@ -425,7 +590,17 @@ const S = {
   session: null, profile: null, settings: null, tasks: [], options: {}, entries: [],
   view: 'day', day: null, open: null, menu: false, pending: new Set(), loaded: false,
   sheet: null, lastView: null, scrollToday: false,
+  // barátok
+  friends: null, friendEntries: {}, friendsLoading: false, friendView: null, search: null,
+  requestShare: true, acceptShare: {}, confirmRemove: null,
 };
+
+// A számítások az S.entries listán dolgoznak; egy barát adataihoz ideiglenesen kicseréljük
+function withEntries(list, fn) {
+  const saved = S.entries;
+  S.entries = list;
+  try { return fn(); } finally { S.entries = saved; }
+}
 
 const dayIndex = (d) => diffDays(d, S.settings.start_date);           // 0-tól
 const weekNo = (d) => Math.floor(dayIndex(d) / 7) + 1;               // 1-től
@@ -557,6 +732,8 @@ function header() {
       '<button class="tab" role="tab" aria-selected="' + (S.view === 'day') + '" data-act="view" data-v="day">Nap</button>' +
       '<button class="tab" role="tab" aria-selected="' + (S.view === 'week') + '" data-act="view" data-v="week">Hét</button>' +
       '<button class="tab" role="tab" aria-selected="' + (S.view === 'table') + '" data-act="view" data-v="table">Táblázat</button>' +
+      '<button class="tab" role="tab" aria-selected="' + (S.view === 'friends') + '" data-act="view" data-v="friends">Barátok' +
+        ((S.friends || []).some(f => f.incoming) ? '<i class="dotnew" aria-label="új jelölés"></i>' : '') + '</button>' +
     '</nav>' + (S.menu ? menu() : '') + '</header>';
 }
 
@@ -829,7 +1006,221 @@ function weekView() {
   return html;
 }
 
-const VIEW_HASH = { day: 'nap', week: 'het', table: 'tablazat' };
+// =====================================================================
+//  BARÁTOK
+// =====================================================================
+const currentWeek = () => { const t = todayYmd(); return inRange(t) ? weekNo(t) : (t < S.settings.start_date ? 1 : weekCount()); };
+const optionLabel = (key, id) => ((S.options[key] || []).find(o => o.id === id) || {}).label || 'Tétel';
+
+// Egy hét teljesítése 0–100%: a kötelező napi feladatok + a heti feladatok aránya az eddig eltelt napokra
+function weekScore(w) {
+  const today = todayYmd();
+  const days = weekDays(w).filter(inRange).filter(d => d <= today);
+  if (!days.length) return null;
+  let got = 0, max = 0, full = 0;
+  for (const d of days) { const s = dayStatus(d); got += s.done; max += s.total; if (s.complete) full++; }
+  const wt = weeklyTasks(w);
+  const wOk = wt.filter(t => weeklyStatus(t, w).ok).length;
+  got += wOk; max += wt.length;
+  return { pct: max ? Math.round(got / max * 100) : 0, full, passed: days.length, wOk, wTotal: wt.length };
+}
+
+function ringsHtml(entries, { act = null, sel = null, big = false } = {}) {
+  const cw = currentWeek();
+  return '<div class="rings' + (big ? ' big' : '') + '">' + withEntries(entries, () =>
+    Array.from({ length: weekCount() }, (_, i) => i + 1).map(w => {
+      const s = weekScore(w);
+      const cls = 'ring' + (!s ? ' future' : s.pct >= 100 ? ' full' : '') + (w === cw ? ' cur' : '') + (w === sel ? ' sel' : '');
+      const title = w + '. hét' + (s ? ': ' + s.pct + '%, ' + s.full + '/' + s.passed + ' teljes nap, ' + s.wOk + '/' + s.wTotal + ' heti feladat' : ' – még nem kezdődött el');
+      const inner = '<span>' + w + '</span>';
+      const ring = act && s
+        ? '<button class="' + cls + '" style="--p:' + s.pct + '" data-act="' + act + '" data-w="' + w + '" aria-label="' + esc(title) + '" title="' + esc(title) + '">' + inner + '</button>'
+        : '<div class="' + cls + '" style="--p:' + (s ? s.pct : 0) + '" title="' + esc(title) + '">' + inner + '</div>';
+      return '<div class="ringwrap">' + ring + '<small>' + (s ? s.pct + '%' : '&nbsp;') + '</small></div>';
+    }).join('')) + '</div>';
+}
+
+function switchBtn(act, on, label, extra = '') {
+  return '<button class="switch" role="switch" aria-checked="' + on + '" data-act="' + act + '"' + extra + '><span class="track"></span><span>' + esc(label) + '</span></button>';
+}
+
+function friendsView() {
+  if (S.friendView) return friendDetail();
+  let h = '<div class="fhead"><h1>Barátok</h1><button class="textbtn" data-act="frefresh">Frissítés</button></div>';
+
+  h += '<section class="block"><h2 class="section"><span>A te heteid</span><span>' + currentWeek() + '. hét</span></h2>' +
+    ringsHtml(S.entries, { act: 'myweek' }) +
+    '<p class="muted">Így látják a heteidet azok a barátaid, akikkel megosztod a haladásodat. A körre kattintva megnyílik a hét.</p></section>';
+
+  if (S.friendsLoading && !S.friends) return h + '<div class="center"><div class="spinner"></div></div>';
+  const list = S.friends || [];
+  const incoming = list.filter(f => f.status === 'pending' && f.incoming);
+  const outgoing = list.filter(f => f.status === 'pending' && !f.incoming);
+  const accepted = list.filter(f => f.status === 'accepted');
+
+  if (incoming.length) {
+    h += '<section class="block"><h2 class="section"><span>Jelöltek téged</span><span>' + incoming.length + '</span></h2>';
+    for (const f of incoming) {
+      const share = S.acceptShare[f.friendship_id] ?? true;
+      h += '<div class="card incoming"><div class="card-head"><span class="name">' + esc(f.friend_name) + '</span></div>' +
+        '<div class="card-foot">' + switchBtn('acceptshare', share, 'Megosztom vele a haladásomat', ' data-fid="' + f.friendship_id + '"') +
+        '<span class="btns"><button class="btn small" data-act="faccept" data-fid="' + f.friendship_id + '">Elfogadom</button>' +
+        '<button class="btn small ghost" data-act="fdecline" data-fid="' + f.friendship_id + '">Elutasítom</button></span></div></div>';
+    }
+    h += '</section>';
+  }
+
+  h += '<section class="block"><h2 class="section"><span>Barátaim</span><span>' + accepted.length + '</span></h2>';
+  if (!accepted.length) h += '<p class="muted">Még nincs barátod. Keress rá alább egy SZAK-társ nevére, és jelöld be.</p>';
+  for (const f of accepted) {
+    const fid = f.friendship_id;
+    h += '<div class="card"><div class="card-head">' +
+      (f.they_share ? '<button class="linkbtn name" data-act="fopen" data-id="' + esc(f.friend_id) + '">' + esc(f.friend_name) + ' <span aria-hidden="true">›</span></button>'
+                    : '<span class="name">' + esc(f.friend_name) + '</span>') + '</div>' +
+      (f.they_share ? ringsHtml(S.friendEntries[f.friend_id] || [], { act: 'fopenweek', sel: null }).replace(/data-act="fopenweek"/g, 'data-act="fopenweek" data-id="' + esc(f.friend_id) + '"')
+                    : '<p class="muted">' + esc(f.friend_name) + ' nem osztja meg veled a haladását.</p>') +
+      '<div class="card-foot">' + switchBtn('fshare', !!f.i_share, 'Megosztom vele a haladásomat', ' data-fid="' + fid + '"') +
+      (S.confirmRemove === fid
+        ? '<span class="btns"><span class="muted">Biztosan törlöd?</span><button class="btn small" data-act="fremoveyes" data-fid="' + fid + '">Igen</button><button class="btn small ghost" data-act="fremoveno">Mégse</button></span>'
+        : '<button class="textbtn" data-act="fremove" data-fid="' + fid + '">Barát törlése</button>') +
+      '</div></div>';
+  }
+  h += '</section>';
+
+  if (outgoing.length) {
+    h += '<section class="block"><h2 class="section"><span>Elküldött jelölések</span><span>' + outgoing.length + '</span></h2>';
+    for (const f of outgoing) {
+      h += '<div class="result"><span class="name">' + esc(f.friend_name) + '<small>Válaszra vár</small></span>' +
+        '<button class="textbtn" data-act="fcancel" data-fid="' + f.friendship_id + '">Visszavonás</button></div>';
+    }
+    h += '</section>';
+  }
+
+  h += '<section class="block"><h2 class="section"><span>Barát keresése</span></h2>' +
+    '<div class="searchrow"><input id="fsearch" type="search" placeholder="SZAK-társ neve…" autocomplete="off" value="' + esc(S.search ? S.search.q : '') + '">' +
+    '<button class="btn" data-act="fsearch">Keresés</button></div>' +
+    '<div class="share-default">' + switchBtn('reqshare', S.requestShare, 'Jelöléskor megosztom a haladásomat') + '</div>';
+  if (S.search && S.search.results) {
+    if (!S.search.results.length) h += '<p class="muted">Nincs találat. Legalább 2 betűt írj be a névből.</p>';
+    for (const r of S.search.results) {
+      const rel = r.relation === 'accepted' ? '<span class="muted">Már barátod</span>'
+        : r.relation === 'pending' ? '<span class="muted">Jelölés folyamatban</span>'
+        : '<button class="btn small" data-act="freq" data-id="' + esc(r.id) + '">Jelölés</button>';
+      h += '<div class="result"><span class="name">' + esc(r.display_name) + '</span>' + rel + '</div>';
+    }
+  }
+  h += '</section>';
+
+  h += '<section class="block"><h2 class="section"><span>A neved a barátaidnak</span></h2>' +
+    '<div class="searchrow"><input id="myname" maxlength="40" value="' + esc((S.profile && S.profile.display_name) || '') + '" placeholder="pl. Kovács Péter">' +
+    '<button class="btn ghost" data-act="setname">Mentés</button></div>' +
+    '<p class="muted">Ezen a néven találnak meg és látnak a SZAK-társak. Érdemes a teljes nevedet megadni.</p></section>';
+
+  h += '<p class="note">A barátod csak akkor látja a pipáidat, ha barátok vagytok, és nálad be van kapcsolva a megosztás vele. Ilyenkor a választott tételeket és a saját bejegyzéseidet is látja. A kapcsolót bármikor kikapcsolhatod.</p>';
+  return h;
+}
+
+function friendDetail() {
+  const fv = S.friendView;
+  const f = (S.friends || []).find(x => x.friend_id === fv.id);
+  let h = '<button class="backlink" data-act="fback">‹ Vissza a barátokhoz</button>';
+  if (!f || !f.they_share) return h + '<p class="muted">Ez a barátod jelenleg nem osztja meg veled a haladását.</p>';
+  const entries = S.friendEntries[f.friend_id] || [];
+  const w = fv.w;
+  h += '<h1 class="fname">' + esc(f.friend_name) + '</h1>' + ringsHtml(entries, { act: 'fweek', sel: w, big: true });
+  h += withEntries(entries, () => {
+    const s = weekScore(w);
+    const real = weekDays(w).filter(inRange);
+    let x = '<div class="weekhead left"><h2>' + w + '. hét</h2><p>' + esc(fmtShort(real[0])) + ' – ' + esc(fmtShort(real[real.length - 1])) + '</p></div>';
+    if (!s) return x + '<p class="muted">Ez a hét még nem kezdődött el.</p>';
+    x += '<div class="summary">' +
+      '<div class="stat"><b>' + s.full + '/' + s.passed + '</b><span>teljes nap 🙏</span></div>' +
+      '<div class="stat"><b>' + s.wOk + '/' + s.wTotal + '</b><span>heti feladat kész</span></div>' +
+      '<div class="stat"><b>' + s.pct + '%</b><span>a hét eddig</span></div></div>';
+    x += friendWeekGrid(w, fv.d);
+    x += fv.d ? friendDayList(fv.d) : '<p class="muted center-text">Egy napra kattintva tételesen is látod, mit teljesített.</p>';
+    return x;
+  });
+  return h;
+}
+
+function friendWeekGrid(w, selDay) {
+  const days = weekDays(w), today = todayYmd(), wt = weeklyTasks(w);
+  const c = (on, d, req = true, label = '') => (inRange(d) && d > today) ? '<td><div class="dot out"></div></td>' : cell(on, d, req, label);
+  let h = '<table class="grid"><thead><tr><th class="name"></th>' + days.map(d => {
+    const wd = WD_SHORT[isoWeekday(d) - 1];
+    const ok = inRange(d) && d <= today;
+    return '<th class="' + (d === selDay ? 'sel' : '') + '">' + (ok
+      ? '<button data-act="fday" data-d="' + d + '" aria-label="' + esc(fmtLong(d)) + '">' + wd + '<b>' + parseYmd(d).getDate() + '</b></button>'
+      : wd + '<b class="dim">' + parseYmd(d).getDate() + '</b>') + '</th>';
+  }).join('') + '<th class="sum"></th></tr></thead><tbody><tr class="group"><td colspan="9">Napi feladatok</td></tr>';
+  for (const t of dailyTasks()) {
+    h += '<tr><td class="name">' + esc(t.title.replace(' feladat', '')) + '</td>' + days.map(d => {
+      const n = t.kind === 'daily_choice' ? entriesOf(d, t.key).length : (plainEntry(d, t.key) ? 1 : 0);
+      return c(n > 0, d, isRequired(t, d), t.kind === 'daily_choice' && n > 1 ? String(n) : '');
+    }).join('') + '<td class="sum"></td></tr>';
+  }
+  h += '<tr><td class="name">Teljes nap</td>' + days.map(d => !inRange(d) || d > today ? '<td></td>' : '<td class="pray-cell">' + (dayStatus(d).complete ? '🙏' : '') + '</td>').join('') + '<td class="sum"></td></tr>';
+  if (wt.length) {
+    h += '<tr class="group"><td colspan="9">Heti feladatok</td></tr>';
+    for (const t of wt) h += '<tr><td class="name">' + esc(weeklyTitle(t, w)) + '<small>min. ' + (t.weekly_min || 1) + '×</small></td>' +
+      days.map(d => c(!!plainEntry(d, t.key), d)).join('') + '<td class="sum">' + weeklyBadge(t, w) + '</td></tr>';
+  }
+  return h + '</tbody></table>';
+}
+
+function friendDayList(d) {
+  let h = '<div class="fday"><h3>' + esc(fmtLong(d)) + (dayStatus(d).complete ? ' 🙏' : '') + '</h3><ul class="daylist">';
+  for (const t of dailyTasks()) {
+    if (t.kind === 'daily_choice') {
+      const es = entriesOf(d, t.key);
+      h += '<li class="' + (es.length ? 'on' : 'off') + '"><span class="mark">' + (es.length ? '✔' : '–') + '</span><div><b>' + esc(t.title) + '</b>' +
+        (es.length ? '<ul>' + es.map(e => '<li>' + (e.custom_text != null ? '<i>Saját:</i> ' + esc(e.custom_text) : esc(optionLabel(t.key, e.option_id))) + '</li>').join('') + '</ul>' : '') + '</div></li>';
+    } else {
+      const on = !!plainEntry(d, t.key);
+      if (!on && !isRequired(t, d)) continue;
+      h += '<li class="' + (on ? 'on' : 'off') + '"><span class="mark">' + (on ? '✔' : '–') + '</span><div><b>' + esc(t.title) + '</b></div></li>';
+    }
+  }
+  const weeklyDone = weeklyTasks(weekNo(d)).filter(t => plainEntry(d, t.key));
+  if (weeklyDone.length) {
+    h += '<li class="on"><span class="mark">✔</span><div><b>Heti feladat aznap</b><ul>' +
+      weeklyDone.map(t => '<li>' + esc(weeklyTitle(t, weekNo(d))) + '</li>').join('') + '</ul></div></li>';
+  }
+  return h + '</ul></div>';
+}
+
+async function loadFriends() {
+  if (S.friendsLoading) return;
+  S.friendsLoading = true; render();
+  try {
+    const list = await DB.friends();
+    const sharing = list.filter(f => f.status === 'accepted' && f.they_share);
+    const results = await Promise.all(sharing.map(f => DB.friendEntries(f.friend_id)));
+    S.friendEntries = {};
+    sharing.forEach((f, i) => { S.friendEntries[f.friend_id] = results[i]; });
+    S.friends = list;
+  } catch (e) {
+    S.friends = S.friends || [];
+    await handleError(e);
+  } finally {
+    S.friendsLoading = false; render();
+  }
+}
+
+async function friendAction(key, fn, okMsg) {
+  if (S.pending.has(key)) return;
+  S.pending.add(key);
+  try { await fn(); if (okMsg) toast(okMsg); }
+  catch (e) {
+    if (e instanceof AuthExpired || e.status === 401) return handleError(e);
+    const m = /"message":"([^"]+)"/.exec(e.message || '');
+    toast(m ? m[1] : 'Nem sikerült. Próbáld újra.', true);
+  } finally { S.pending.delete(key); }
+  await loadFriends();
+}
+
+const VIEW_HASH = { day: 'nap', week: 'het', table: 'tablazat', friends: 'baratok' };
 
 function render() {
   if (!S.loaded) return;
@@ -840,7 +1231,8 @@ function render() {
   const tblScroll = oldWrap && S.lastView === 'table' ? [oldWrap.scrollLeft, oldWrap.scrollTop] : null;
   const winY = S.lastView === S.view ? window.scrollY : 0;
 
-  const body = S.view === 'day' ? dayView() : S.view === 'week' ? weekView() : tableView();
+  const body = S.view === 'day' ? dayView() : S.view === 'week' ? weekView() : S.view === 'table' ? tableView() : friendsView();
+  if (S.view === 'friends' && S.friends === null && !S.friendsLoading) setTimeout(loadFriends, 0);
   $app.innerHTML = header() + '<main' + (S.view === 'table' ? ' class="wide"' : '') + '>' + body + '</main>' +
     (S.sheet ? sheet() : '') +
     '<footer class="foot">Szent András Kör · <a href="' + esc(CONFIG.SITE_URL) + '">szakszentandrskr.dotnest.net</a></footer>';
@@ -919,6 +1311,53 @@ $app.addEventListener('click', async (ev) => {
     case 'sheet': S.sheet = { task, d: el.dataset.d }; render(); break;
     case 'closesheet': S.sheet = null; render(); break;
     case 'noop': break;
+    // ---- barátok
+    case 'frefresh': S.friends = null; loadFriends(); break;
+    case 'myweek': {
+      const first = weekDays(Number(el.dataset.w)).find(inRange);
+      S.view = 'week'; S.day = first; render(); window.scrollTo(0, 0); break;
+    }
+    case 'fopen': S.friendView = { id: el.dataset.id, w: currentWeek(), d: null }; render(); window.scrollTo(0, 0); break;
+    case 'fopenweek': S.friendView = { id: el.dataset.id, w: Number(el.dataset.w), d: null }; render(); window.scrollTo(0, 0); break;
+    case 'fweek': S.friendView.w = Number(el.dataset.w); S.friendView.d = null; render(); break;
+    case 'fday': S.friendView.d = S.friendView.d === el.dataset.d ? null : el.dataset.d; render(); break;
+    case 'fback': S.friendView = null; render(); window.scrollTo(0, 0); break;
+    case 'reqshare': S.requestShare = !S.requestShare; render(); break;
+    case 'acceptshare': { const fid = Number(el.dataset.fid); S.acceptShare[fid] = !(S.acceptShare[fid] ?? true); render(); break; }
+    case 'fsearch': {
+      const q = (document.getElementById('fsearch') || {}).value || '';
+      S.search = { q, results: null };
+      try { S.search.results = q.trim().length >= 2 ? await DB.search(q) : []; } catch (e) { await handleError(e); }
+      render(); break;
+    }
+    case 'freq': friendAction('freq' + el.dataset.id, async () => {
+      await DB.request(el.dataset.id, S.requestShare);
+      if (S.search && S.search.results) { const r = S.search.results.find(x => x.id === el.dataset.id); if (r) r.relation = 'pending'; }
+    }, 'Jelölés elküldve.'); break;
+    case 'faccept': { const fid = Number(el.dataset.fid); friendAction('fa' + fid, () => DB.respond(fid, true, S.acceptShare[fid] ?? true), 'Mostantól barátok vagytok.'); break; }
+    case 'fdecline': { const fid = Number(el.dataset.fid); friendAction('fd' + fid, () => DB.respond(fid, false, false)); break; }
+    case 'fshare': {
+      const fid = Number(el.dataset.fid);
+      const f = (S.friends || []).find(x => x.friendship_id === fid);
+      if (f) { f.i_share = !f.i_share; render(); }
+      friendAction('fs' + fid, () => DB.setShare(fid, f ? f.i_share : false), f && f.i_share ? 'Megosztás bekapcsolva.' : 'Megosztás kikapcsolva.');
+      break;
+    }
+    case 'fremove': S.confirmRemove = Number(el.dataset.fid); render(); break;
+    case 'fremoveno': S.confirmRemove = null; render(); break;
+    case 'fremoveyes': { const fid = Number(el.dataset.fid); S.confirmRemove = null; friendAction('fr' + fid, () => DB.removeFriend(fid), 'Barátság megszüntetve.'); break; }
+    case 'fcancel': { const fid = Number(el.dataset.fid); friendAction('fc' + fid, () => DB.removeFriend(fid), 'Jelölés visszavonva.'); break; }
+    case 'setname': {
+      const v = ((document.getElementById('myname') || {}).value || '').trim();
+      if (v.length < 2 || v.length > 40) { toast('A név 2–40 karakter legyen.', true); break; }
+      try {
+        const p = await DB.setName(v);
+        S.profile = { ...S.profile, ...p };
+        if (S.session) { S.session.profile = S.profile; store.set('szak_session', S.session); }
+        toast('Név elmentve.'); render();
+      } catch (e) { await handleError(e); }
+      break;
+    }
     case 'setstart': {
       const v = document.getElementById('startDate').value;
       if (!v) return;
@@ -930,6 +1369,8 @@ $app.addEventListener('click', async (ev) => {
 });
 $app.addEventListener('keydown', (ev) => {
   if (ev.key === 'Enter' && ev.target.matches('.custom input')) saveCustom(ev.target.dataset.task, ev.target.dataset.d || S.day, ev.target.value);
+  if (ev.key === 'Enter' && ev.target.id === 'fsearch') { ev.preventDefault(); document.querySelector('[data-act=fsearch]').click(); }
+  if (ev.key === 'Enter' && ev.target.id === 'myname') document.querySelector('[data-act=setname]').click();
   if (ev.key === 'Escape' && (S.menu || S.sheet)) { S.menu = false; S.sheet = null; render(); }
 });
 
