@@ -397,6 +397,7 @@ function renderWho() {
   const initial = (p.display_name || '?').trim().charAt(0).toUpperCase();
   document.getElementById('who').innerHTML = `
     <a class="toplink" href="${CONFIG.SITE_URL}">Főoldal</a>
+    <a class="toplink" href="./#nap">Követő</a>
     <button class="toplink" id="logout">Kilépés</button>
     <span class="who-name">${esc(p.display_name)}</span><div class="avatar">${esc(initial)}</div>`;
   document.getElementById('logout').onclick = logout;

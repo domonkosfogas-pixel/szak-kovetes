@@ -269,6 +269,9 @@
   .daylist ul li::marker { color: var(--orange); }
   .tab { letter-spacing: .06em; }
   @media (max-width: 400px) { .tab { font-size: .68rem; letter-spacing: .03em; } }
+  .tab-link { text-align: center; text-decoration: none; color: var(--orange); }
+  .tab-link:hover { color: #fff; }
+  @media (max-width: 480px) { .tab-link span { display: none; } .tab-link { font-size: .62rem; letter-spacing: 0; } }
 
   /* ---------- felugró választó (táblázatból) ---------- */
   body.noscroll { overflow: hidden; }
@@ -446,7 +449,7 @@ const DB = {
       api('tasks?select=*&active=eq.true&order=sort'),
       api('task_options?select=id,task_key,label,sort&active=eq.true&order=task_key,sort'),
       // a profil mindig frissen az adatbázisból (pl. ha közben adminná tették)
-      api('profiles?select=id,display_name,is_admin&id=eq.' + encodeURIComponent(S.session.profile.id)),
+      api('profiles?select=id,display_name,is_admin,is_priest&id=eq.' + encodeURIComponent(S.session.profile.id)),
     ]);
     if (me && me.length) {
       S.profile = me[0];
@@ -481,7 +484,7 @@ const DB = {
   },
   async setName(name) {
     if (DEMO) return { ...S.profile, display_name: name };
-    const res = await api('profiles?id=eq.' + encodeURIComponent(S.profile.id) + '&select=id,display_name,is_admin',
+    const res = await api('profiles?id=eq.' + encodeURIComponent(S.profile.id) + '&select=id,display_name,is_admin,is_priest',
       { method: 'PATCH', body: { display_name: name }, prefer: 'return=representation' });
     if (!res || !res.length) throw new Error('A név mentése nem sikerült.');
     return res[0];
@@ -719,6 +722,10 @@ function renderError(title, detail) {
     '<p><a href="' + esc(CONFIG.SITE_URL) + '">Vissza a SZAK oldalra</a></p></div>';
 }
 
+// Az elmélkedést író atyáknak (és az adminnak) egy plusz fül: az Elmélkedés-szerkesztő
+const EDITOR_URL = new URL('elmelkedes.html', location.href.split('#')[0].split('?')[0]).href;
+const canWrite = (p) => !DEMO && !!(p && (p.is_priest || p.is_admin));
+
 function header() {
   const p = S.profile || {};
   const initial = (p.display_name || '?').trim().charAt(0) || '?';
@@ -734,6 +741,7 @@ function header() {
       '<button class="tab" role="tab" aria-selected="' + (S.view === 'table') + '" data-act="view" data-v="table">Táblázat</button>' +
       '<button class="tab" role="tab" aria-selected="' + (S.view === 'friends') + '" data-act="view" data-v="friends">Barátok' +
         ((S.friends || []).some(f => f.incoming) ? '<i class="dotnew" aria-label="új jelölés"></i>' : '') + '</button>' +
+      (canWrite(p) ? '<a class="tab tab-link" href="' + esc(EDITOR_URL) + '">Elmélkedés<span aria-hidden="true"> ↗</span></a>' : '') +
     '</nav>' + (S.menu ? menu() : '') + '</header>';
 }
 
@@ -741,6 +749,7 @@ function menu() {
   const p = S.profile || {};
   return '<div class="menu" role="menu">' +
     '<div class="who"><strong>' + esc(p.display_name || 'SZAK-társ') + '</strong><span>' + (p.is_admin ? 'admin' : 'résztvevő') + '</span></div>' +
+    (canWrite(p) ? '<a href="' + esc(EDITOR_URL) + '" role="menuitem">Elmélkedés-szerkesztő</a>' : '') +
     '<a href="' + esc(CONFIG.SITE_URL) + '" role="menuitem">Vissza a SZAK oldalra</a>' +
     '<button class="item" data-act="logout" role="menuitem">Kijelentkezés</button>' +
     (p.is_admin ? '<div class="admin"><label for="startDate">Kezdődátum (admin)</label><div class="row">' +
