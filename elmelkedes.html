@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZAK · Elmélkedés-szerkesztő</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-mono@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<style>
+:root{
+  --black:#0a0a0a;--orange:#e8591a;--orange-d:#c4480f;--ink:#141414;--grey:#6a6a6a;--line:#e4e4e4;--soft:#f6f4f1;
+  --green:#2f7d4f;--red:#c0392b;
+  --mono:'Space Mono','Courier New',monospace;--text:'Space Grotesk','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--text);color:var(--ink);background:var(--soft);min-height:100vh;border-top:6px solid var(--orange);font-size:16px;line-height:1.5}
+button,input,textarea{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--orange)}
+/* fejléc */
+.top{background:var(--black);color:#fff}
+.top-in{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-weight:700;letter-spacing:.06em;font-size:.95rem}
+.brand small{display:block;color:var(--orange);font-size:.72rem;letter-spacing:.12em}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:.92rem}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--orange);display:grid;place-items:center;font-weight:700;font-family:var(--mono)}
+.demo{background:#fff3ec;border-bottom:1px solid #f3d2c1;font-size:.85rem}
+.demo-in{max-width:1180px;margin:0 auto;padding:8px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.demo b{font-family:var(--mono);color:var(--orange-d);letter-spacing:.08em}
+.linkbtn{background:none;border:0;padding:0;color:var(--orange-d);text-decoration:underline;cursor:pointer;font-size:inherit}
+main{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+h1,h2,h3{margin:0}
+.eyebrow{font-family:var(--mono);font-weight:700;font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--orange)}
+.sec{margin-bottom:34px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.sec-h h2{font-size:1.45rem}
+.muted{color:var(--grey)}
+/* gombok */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--orange);background:var(--orange);color:#fff;font-family:var(--mono);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:12px 18px;cursor:pointer;border-radius:0;text-decoration:none;min-height:46px}
+.btn:hover{background:var(--orange-d);border-color:var(--orange-d)}
+.btn:disabled{background:#d9d4cf;border-color:#d9d4cf;color:#fff;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--black);border-color:var(--black)}
+.btn.ghost:hover{background:var(--black);color:#fff}
+.btn.small{min-height:38px;padding:8px 12px;font-size:.72rem}
+/* státusz címkék */
+.pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 9px;border:1.5px solid currentColor;white-space:nowrap}
+.pill:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-ures{color:var(--grey)}
+.st-piszkozat{color:#b07a00}
+.st-idozitve{color:var(--orange-d)}
+.st-megjelent{color:var(--green)}
+.st-lemaradt{color:var(--red)}
+/* saját napok */
+.mine{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mcard{background:#fff;border:1px solid var(--line);border-left:5px solid var(--orange);padding:16px;display:flex;flex-direction:column;gap:8px;cursor:pointer;text-align:left}
+.mcard:hover{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.mcard .d{font-size:1.35rem;font-weight:700}
+.mcard .date{font-size:.9rem;color:var(--grey)}
+.mcard .ige{font-size:.95rem;min-height:1.4em}
+.mcard .go{margin-top:auto;font-family:var(--mono);font-size:.75rem;font-weight:700;letter-spacing:.08em;color:var(--orange);text-transform:uppercase}
+/* naptár */
+.cal{background:#fff;border:1px solid var(--line);padding:14px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-wd{font-family:var(--mono);font-size:.7rem;font-weight:700;color:var(--grey);text-align:center;padding:4px 0}
+.cell{border:1.5px solid var(--line);background:#fff;min-height:84px;padding:7px;display:flex;flex-direction:column;gap:2px;text-align:left;cursor:default;position:relative}
+.cell .n{font-weight:700;font-size:1.05rem}
+.cell .dt{font-size:.72rem;color:var(--grey)}
+.cell .lab{font-size:.72rem;margin-top:auto;line-height:1.2}
+.cell.mine-c{border-color:var(--orange);cursor:pointer}
+.cell.mine-c .lab{font-weight:700}
+.cell.mine-c.s-megjelent{background:#eef7f1;border-color:var(--green)}
+.cell.mine-c.s-idozitve{background:#fff3ec}
+.cell.mine-c.s-lemaradt{background:#fdecea;border-color:var(--red)}
+.cell.other{background:repeating-linear-gradient(135deg,#fafafa 0 6px,#f1f1f1 6px 12px);color:#888}
+.cell.free{border-style:dashed;cursor:pointer}
+.cell.free:hover{border-color:var(--orange);background:#fffaf6}
+.cell.free .lab{color:var(--orange-d);font-weight:700}
+.cell.today{outline:3px solid var(--black);outline-offset:-1px}
+.cell .dot{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:.82rem;color:var(--grey)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:16px;height:16px;border:1.5px solid var(--line);display:inline-block}
+@media (max-width:640px){
+  .cal{padding:8px}.cal-grid{gap:3px}
+  .cell{min-height:62px;padding:4px}.cell .n{font-size:.9rem}.cell .dt{font-size:.62rem}.cell .lab{display:none}
+  .cell .dot{top:5px;right:5px;width:8px;height:8px}
+}
+@media (max-width:640px){
+  .top-in{padding:10px 16px;flex-wrap:nowrap}.brand{font-size:.8rem}.brand small{font-size:.64rem}
+  .who span{display:none}.avatar{width:30px;height:30px}
+  .demo-in{padding:6px 16px;font-size:.78rem;gap:4px 10px}
+  main{padding:18px 16px 50px}
+}
+/* szerkesztő */
+.ed-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.ed-head h1{font-size:1.6rem}
+.ed-head .date{color:var(--grey)}
+.back{font-family:var(--mono);font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--black);text-decoration:none;display:inline-block;margin-bottom:14px}
+.back:hover{color:var(--orange)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);padding:22px}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:700;font-size:1rem;margin-bottom:4px}
+.field .hint{font-size:.85rem;color:var(--grey);margin:0 0 8px}
+.field input,.field textarea{width:100%;border:1.5px solid #cfcac4;background:#fff;padding:12px 13px;border-radius:0;line-height:1.6}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,89,26,.15)}
+.field textarea{resize:vertical;min-height:150px}
+.field textarea.big{min-height:260px}
+.count{font-size:.78rem;color:var(--grey);text-align:right;margin-top:4px}
+.savebar{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--grey);margin:-6px 0 18px}
+.savebar .ok{color:var(--green);font-weight:700}
+.box{border:1.5px solid var(--line);background:var(--soft);padding:16px;margin-top:6px}
+.box p{margin:0 0 12px}
+.box .row{display:flex;gap:10px;flex-wrap:wrap}
+.box.warn{background:#fdecea;border-color:#f2b8b0}
+.box.good{background:#eef7f1;border-color:#bfe0cb}
+.box.sched{background:#fff3ec;border-color:#f3d2c1}
+.missing{font-size:.85rem;color:var(--red);margin-top:8px}
+.release{margin-top:16px;font-size:.85rem}
+/* előnézet – pont úgy, mint a weblapon */
+.pv-wrap{position:sticky;top:16px}
+.pv-label{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.pv{background:#fff;border:1px solid var(--line);max-height:calc(100vh - 80px);overflow:auto}
+.pv-mast{background:var(--black);color:#fff;text-align:center;padding:26px 16px 22px;border-top:5px solid var(--orange)}
+.pv-mast h2{font-family:var(--mono);font-size:1.35rem;letter-spacing:.04em;text-transform:uppercase;color:#fff}
+.pv-mast span{font-family:var(--mono);font-size:.72rem;font-weight:700;display:block;margin-top:8px}
+.pv-body{padding:24px 26px 30px}
+.pv-nap{text-align:center;font-size:1.8rem;font-weight:700}
+.pv-date{text-align:center;font-family:var(--mono);font-size:.72rem;color:var(--grey);margin:2px 0 20px;letter-spacing:.06em}
+.pv-ige,.pv-cim{color:var(--orange);font-weight:500;font-size:1.2rem;margin:20px 0 10px}
+.pv-ige{margin-top:0}
+.pv-text p{text-align:justify;hyphens:auto;-webkit-hyphens:auto;line-height:1.9;margin:0 0 12px}
+.pv-szent p{font-style:italic}
+.pv-empty{color:#b5b0aa;font-style:italic}
+.tabs{display:none}
+@media (max-width:900px){
+  .ed{grid-template-columns:1fr}
+  .tabs{display:flex;position:sticky;top:0;z-index:5;background:var(--soft);padding:6px 0 10px;gap:0}
+  .tabs button{flex:1;border:2px solid var(--black);background:#fff;padding:11px;font-family:var(--mono);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+  .tabs button.on{background:var(--black);color:#fff}
+  .ed[data-tab="edit"] .pv-wrap{display:none}
+  .ed[data-tab="preview"] .panel{display:none}
+  .pv-wrap{position:static}.pv{max-height:none}
+  .pv-label{display:none}
+}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--black);color:#fff;padding:13px 20px;font-size:.92rem;transition:transform .25s;z-index:20;max-width:90vw;border-left:5px solid var(--orange)}
+.toast{visibility:hidden;opacity:0}.toast.show{transform:translateX(-50%) translateY(0);visibility:visible;opacity:1}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:30;padding:20px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;max-width:440px;width:100%;padding:24px;border-top:6px solid var(--orange)}
+.modal h3{font-size:1.25rem;margin-bottom:10px}
+.modal p{margin:0 0 18px}
+.modal .row{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+/* ---- éles szerkesztő kiegészítései ---- */
+.splash{padding:80px 0;text-align:center;font-family:var(--mono);color:var(--grey);letter-spacing:.06em}
+.panel.narrow{max-width:620px;margin:30px auto}
+.panel h2{font-size:1.35rem;margin-bottom:10px}.panel h3{font-size:1.1rem;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.toplink{background:none;border:0;color:#fff;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;padding:8px 4px}
+.toplink:hover{color:var(--orange)}
+.mcard-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.cell.adm{cursor:pointer;color:var(--ink)}.cell.adm:hover{border-color:var(--black)}
+.cell.free.nohover{cursor:default}.cell.free.nohover .lab{color:var(--grey);font-weight:400}
+.toast.err{border-left-color:var(--red);background:#3a0d08}
+.bad{color:var(--red);font-weight:700}
+.small{font-size:.85rem}
+.admin h3{margin-bottom:4px}
+.admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.search{width:100%;border:1.5px solid #cfcac4;padding:10px 12px;margin:6px 0 10px;font-size:16px}
+.search:focus{outline:none;border-color:var(--orange)}
+.plist{max-height:300px;overflow:auto;border-top:1px solid var(--line)}
+.prow{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.prow input{width:20px;height:20px;accent-color:var(--orange)}
+.prow .muted{margin-left:auto}
+.switch{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:10px 0 12px;font-weight:500}
+.switch input{width:20px;height:20px;accent-color:var(--orange);margin-top:2px;flex:none}
+.assign{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 24px;margin-top:10px}
+.arow{display:grid;grid-template-columns:5em minmax(0,1fr) minmax(0,11em);gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+.arow .an{font-weight:700;line-height:1.2}.arow .ad{display:block;font-weight:400;font-size:.78rem;color:var(--grey)}
+.arow select{width:100%;padding:7px;border:1.5px solid #cfcac4;background:#fff;font:inherit;font-size:.9rem}
+.arow .pill{font-size:.6rem;padding:3px 6px;white-space:normal;line-height:1.2;justify-self:end;text-align:left}
+.pv-szerzo{text-align:right;font-style:italic;color:var(--grey);margin-top:18px}
+@media (max-width:760px){.admin-grid{grid-template-columns:1fr}}
+@media (max-width:640px){.who-name{display:none}.toplink{font-size:.64rem;padding:6px 2px}.who{gap:8px}}
+</style>
+
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="brand">SZAK – SZENT ANDRÁS KÖR<small>ELMÉLKEDÉS-SZERKESZTŐ</small></div>
+  <div class="who" id="who"></div>
+</div></div>
+
+<main id="app"><div class="splash">Betöltés…</div></main>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="modal-bg" id="modal"><div class="modal">
+  <h3 id="m-title"></h3><p id="m-text"></p>
+  <div class="row"><button class="btn ghost small" id="m-no">Mégse</button><button class="btn small" id="m-yes">Igen</button></div>
+</div></div>
+
+<script>
+// =====================================================================
+//  BEÁLLÍTÁSOK
+// =====================================================================
+const CONFIG = {
+  ORCHARD: 'https://szakszentandrskr.dotnest.net',
+  CLIENT_ID: 'szak-kovetes',
+  SUPABASE_URL: 'https://vnxpaiylghosiumyroep.supabase.co',
+  SUPABASE_KEY: 'sb_publishable_EDrvUjcW8am6Ebg351x6nA_oGUoKv3N',   // nyilvános kulcs, böngészőbe szánva
+  EXCHANGE_FN: '/functions/v1/orchard-exchange',
+  CHALLENGE_ID: 'szak-2027',
+  SITE_URL: 'https://szakszentandrskr.dotnest.net/',
+};
+const REDIRECT_URI = location.origin + location.pathname;
+const SESSION_KEY = 'szak_elm_session';
+
+// =====================================================================
+//  SEGÉDEK
+// =====================================================================
+const app = document.getElementById('app');
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const store = {
+  get(k, area = localStorage) { try { return JSON.parse(area.getItem(k)); } catch { return null; } },
+  set(k, v, area = localStorage) { try { area.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k, area = localStorage) { try { area.removeItem(k); } catch {} },
+};
+const HO = ['január','február','március','április','május','június','július','augusztus','szeptember','október','november','december'];
+const HOR = ['jan.','febr.','márc.','ápr.','máj.','jún.','júl.','aug.','szept.','okt.','nov.','dec.'];
+const NAP = ['vasárnap','hétfő','kedd','szerda','csütörtök','péntek','szombat'];
+const pad = (n) => String(n).padStart(2, '0');
+
+const S = { session: null, profile: null, settings: null, cal: [], rows: {}, profiles: [], view: 'cal', day: null, tab: 'edit' };
+
+function dayDate(n) { const [y, m, d] = S.settings.start_date.split('-').map(Number); return new Date(y, m - 1, d + n - 1); }
+const longDate = (n) => { const d = dayDate(n); return `${d.getFullYear()}. ${HO[d.getMonth()]} ${d.getDate()}., ${NAP[d.getDay()]}`; };
+const shortDate = (n) => { const d = dayDate(n); return `${HOR[d.getMonth()]} ${d.getDate()}.`; };
+const siteDate = (n) => { const d = dayDate(n); return `${d.getFullYear()}. ${pad(d.getMonth() + 1)}. ${pad(d.getDate())}.`; };
+const calOf = (n) => S.cal.find(c => c.day === n);
+const publishAt = (n) => new Date(calOf(n).publish_at);
+const firstDayOfWeek = () => (dayDate(1).getDay() + 6) % 7;       // 0 = hétfő
+
+let toastT;
+function toast(m, err = false) {
+  const t = document.getElementById('toast'); t.textContent = m; t.classList.toggle('err', err); t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), err ? 6000 : 3200);
+}
+function ask(title, text, yes, fn) {
+  const m = document.getElementById('modal');
+  document.getElementById('m-title').textContent = title; document.getElementById('m-text').textContent = text;
+  document.getElementById('m-yes').textContent = yes; m.classList.add('show');
+  document.getElementById('m-yes').onclick = () => { m.classList.remove('show'); fn(); };
+  document.getElementById('m-no').onclick = () => m.classList.remove('show');
+}
+function renderSplash(msg) { app.innerHTML = `<div class="splash">${esc(msg)}</div>`; }
+function renderError(title, detail) {
+  app.innerHTML = `<div class="panel narrow"><h2>${esc(title)}</h2><p class="muted">${esc(detail || '')}</p>
+    <div class="row"><button class="btn" onclick="location.reload()">Újrapróbálom</button><a class="btn ghost" href="${CONFIG.SITE_URL}">Főoldal</a></div></div>`;
+}
+
+// =====================================================================
+//  BELÉPÉS: Orchard (PKCE) → orchard-exchange → Supabase-token
+// =====================================================================
+const b64url = (bytes) => btoa(String.fromCharCode(...new Uint8Array(bytes))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const randomString = () => b64url(crypto.getRandomValues(new Uint8Array(32)));
+const sha256 = async (t) => b64url(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+
+async function startLogin() {
+  const tries = (store.get('szak_elm_login_tries', sessionStorage) || []).filter(t => Date.now() - t < 120000);
+  if (tries.length >= 3) { renderError('A belépés többször egymás után nem sikerült.', 'Próbáld újra pár perc múlva, vagy jelezd a szervezőknek.'); return; }
+  store.set('szak_elm_login_tries', [...tries, Date.now()], sessionStorage);
+  const verifier = randomString(), state = randomString();
+  store.set('szak_elm_pkce', { verifier, state, hash: location.hash }, sessionStorage);
+  const url = new URL(CONFIG.ORCHARD + '/connect/authorize');
+  url.search = new URLSearchParams({
+    response_type: 'code', client_id: CONFIG.CLIENT_ID, redirect_uri: REDIRECT_URI, scope: 'openid profile email',
+    state, code_challenge: await sha256(verifier), code_challenge_method: 'S256',
+  });
+  renderSplash('Átirányítás a SZAK belépéshez…');
+  location.href = url.toString();
+}
+
+async function finishLogin(params) {
+  const pkce = store.get('szak_elm_pkce', sessionStorage);
+  history.replaceState(null, '', REDIRECT_URI + (pkce && pkce.hash ? pkce.hash : ''));
+  if (params.get('error')) throw new Error('Az Orchard hibát adott: ' + (params.get('error_description') || params.get('error')));
+  if (!pkce || params.get('state') !== pkce.state) throw new Error('A belépés ellenőrzése nem sikerült (state). Próbáld újra.');
+  renderSplash('Belépés…');
+  const tr = await fetch(CONFIG.ORCHARD + '/connect/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'authorization_code', code: params.get('code'), redirect_uri: REDIRECT_URI,
+                                client_id: CONFIG.CLIENT_ID, code_verifier: pkce.verifier }),
+  });
+  const tok = await tr.json().catch(() => ({}));
+  if (!tr.ok || !tok.access_token) throw new Error('Az Orchard nem adott belépési tokent (' + (tok.error || tr.status) + ').');
+  const xr = await fetch(CONFIG.SUPABASE_URL + CONFIG.EXCHANGE_FN, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ orchard_token: tok.access_token }),
+  });
+  const x = await xr.json().catch(() => ({}));
+  if (!xr.ok || !x.ok) throw new Error('A belépés ellenőrzése nem sikerült: ' + (x.error || x.stage || xr.status));
+  store.del('szak_elm_pkce', sessionStorage);
+  store.del('szak_elm_login_tries', sessionStorage);
+  return { access_token: x.access_token, expires_at: x.expires_at, profile: x.profile, id_token: tok.id_token || null };
+}
+
+function logout() {
+  const s = S.session;
+  const url = new URL(CONFIG.ORCHARD + '/connect/logout');
+  if (s && s.id_token) url.search = new URLSearchParams({ id_token_hint: s.id_token, post_logout_redirect_uri: REDIRECT_URI });
+  location.href = url.toString();
+}
+
+// =====================================================================
+//  ADATELÉRÉS (Supabase)
+// =====================================================================
+class AuthExpired extends Error {}
+async function api(path, { method = 'GET', body } = {}) {
+  if (!S.session || S.session.expires_at * 1000 < Date.now() + 30000) throw new AuthExpired();
+  const headers = { apikey: CONFIG.SUPABASE_KEY, Authorization: 'Bearer ' + S.session.access_token };
+  if (body !== undefined) headers['Content-Type'] = 'application/json';
+  const r = await fetch(CONFIG.SUPABASE_URL + '/rest/v1/' + path, { method, headers, body: body === undefined ? undefined : JSON.stringify(body) });
+  if (r.status === 401) throw new AuthExpired();
+  const text = await r.text();
+  if (!r.ok) {
+    let msg = text; try { msg = JSON.parse(text).message || text; } catch {}
+    const e = new Error(msg); e.status = r.status; throw e;
+  }
+  return text ? JSON.parse(text) : null;
+}
+const rpc = (fn, args = {}) => api('rpc/' + fn, { method: 'POST', body: { p_challenge: CONFIG.CHALLENGE_ID, ...args } });
+const CID = encodeURIComponent(CONFIG.CHALLENGE_ID);
+
+async function loadAll() {
+  const [settings, me] = await Promise.all([
+    api('challenge_settings?select=id,start_date,days,show_reflection_author&id=eq.' + CID),
+    api('profiles?select=id,display_name,is_admin,is_priest&id=eq.' + encodeURIComponent(S.session.profile.id)),
+  ]);
+  if (!settings.length) throw new Error('Nincs beállítva a kihívás.');
+  S.settings = settings[0];
+  S.profile = me[0] || S.session.profile;
+  if (!S.profile.is_priest && !S.profile.is_admin) return;
+  await reloadCal();
+  if (S.profile.is_admin) await reloadProfiles();
+}
+async function reloadCal() {
+  const [cal, rows] = await Promise.all([
+    rpc('refl_calendar'),
+    api('reflections?select=*&challenge_id=eq.' + CID),
+  ]);
+  S.cal = cal;
+  S.rows = {}; rows.forEach(r => S.rows[r.day] = r);
+}
+async function reloadProfiles() {
+  S.profiles = await api('profiles?select=id,display_name,is_priest,is_admin&order=display_name');
+}
+
+// Hiba kezelése: lejárt belépésnél újra belépünk (a vázlat helyben megmarad)
+async function guard(fn) {
+  try { return await fn(); }
+  catch (e) {
+    if (e instanceof AuthExpired) { toast('Újra be kell lépni – a szöveged megmarad.'); setTimeout(startLogin, 900); return undefined; }
+    console.error(e); toast(e.message || 'Hiba történt.', true); throw e;
+  }
+}
+
+// =====================================================================
+//  ÁLLAPOTOK
+// =====================================================================
+const LABEL = { ures: 'Még üres', piszkozat: 'Piszkozat', idozitve: 'Időzítve', megjelent: 'Megjelent', lemaradt: 'Nem jelent meg', szabad: 'Szabad' };
+const DOT = { ures: '#bbb', piszkozat: '#d9a400', idozitve: '#e8591a', megjelent: '#2f7d4f', lemaradt: '#c0392b' };
+const pill = (s) => `<span class="pill st-${s}">${LABEL[s]}</span>`;
+
+// Az állapotot helyben is kiszámoljuk, hogy 6:00 után frissítés nélkül is jó legyen
+function stateOf(n) {
+  const c = calOf(n), r = S.rows[n];
+  if (!c || !c.owner) return 'szabad';
+  const past = Date.now() >= publishAt(n).getTime();
+  const status = r ? r.status : null;
+  if (status === 'kesz') return past ? 'megjelent' : 'idozitve';
+  if (!r) return c.state;                         // másik atya napja: a szerver szerinti állapot
+  if (past) return 'lemaradt';
+  return status === 'piszkozat' ? 'piszkozat' : 'ures';
+}
+const isMine = (n) => { const c = calOf(n); return c && c.owner === S.profile.id; };
+const canEdit = (n) => isMine(n) || (S.profile.is_admin && calOf(n) && calOf(n).owner);
+const todayN = () => { const d0 = dayDate(1); const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((t - d0) / 864e5) + 1; };
+
+// =====================================================================
+//  FEJLÉC
+// =====================================================================
+function renderWho() {
+  const p = S.profile; if (!p) return;
+  const initial = (p.display_name || '?').trim().charAt(0).toUpperCase();
+  document.getElementById('who').innerHTML = `
+    <a class="toplink" href="${CONFIG.SITE_URL}">Főoldal</a>
+    <button class="toplink" id="logout">Kilépés</button>
+    <span class="who-name">${esc(p.display_name)}</span><div class="avatar">${esc(initial)}</div>`;
+  document.getElementById('logout').onclick = logout;
+}
+
+// =====================================================================
+//  NAPTÁR NÉZET
+// =====================================================================
+function renderCal() {
+  const p = S.profile, tn = todayN();
+  const mine = S.cal.filter(c => c.owner === p.id).map(c => c.day);
+  let h = '';
+  if (p.is_priest) {
+    h += `<section class="sec"><div class="sec-h"><h2>Az én napjaim</h2><span class="muted">${mine.length ? mine.length + ' nap · kattints egyre a szerkesztéshez' : ''}</span></div>`;
+    if (!mine.length) h += `<div class="panel"><p style="margin:0">Még nincs napod. Lent a naptárban válassz egy szaggatott keretes, szabad napot, és kattints rá.</p></div>`;
+    else {
+      h += '<div class="mine">';
+      for (const n of mine) {
+        const s = stateOf(n), r = S.rows[n] || {};
+        h += `<button class="mcard" data-open="${n}">
+          <div class="mcard-top"><span class="d">${n}. nap</span>${pill(s)}</div>
+          <div class="date">${longDate(n)}</div>
+          <div class="ige">${r.ige ? esc(r.ige) : '<span class="muted">Még nincs igehely</span>'}</div>
+          <div class="go">${s === 'megjelent' ? 'Megnézem / javítom →' : s === 'idozitve' ? 'Átnézem →' : 'Folytatom az írást →'}</div>
+        </button>`;
+      }
+      h += '</div>';
+    }
+    h += '</section>';
+  }
+  h += `<section class="sec"><div class="sec-h"><h2>A ${S.settings.days} nap</h2><span class="muted">${p.is_priest ? 'A szaggatott keretes napok még szabadok – kattints, ha elvállalnád.' : 'Adminként minden napot megnyithatsz és kioszthatsz.'}</span></div>
+    <div class="cal"><div class="cal-grid">`;
+  ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'].forEach(w => h += `<div class="cal-wd">${w}</div>`);
+  for (let i = 0; i < firstDayOfWeek(); i++) h += '<div></div>';
+  for (const c of S.cal) {
+    const n = c.day, s = stateOf(n), today = n === tn ? ' today' : '';
+    if (c.owner === p.id) h += `<button class="cell mine-c s-${s}${today}" data-open="${n}" title="${n}. nap – ${LABEL[s]}"><span class="dot" style="background:${DOT[s]}"></span><span class="n">${n}.</span><span class="dt">${shortDate(n)}</span><span class="lab">${LABEL[s]}</span></button>`;
+    else if (c.owner && p.is_admin) h += `<button class="cell other adm s-${s}${today}" data-open="${n}" title="${n}. nap – ${esc(c.owner_name)} – ${LABEL[s]}"><span class="dot" style="background:${DOT[s]}"></span><span class="n">${n}.</span><span class="dt">${shortDate(n)}</span><span class="lab">${esc(c.owner_name)}</span></button>`;
+    else if (c.owner) h += `<div class="cell other${today}" title="${n}. nap – ${esc(c.owner_name)}"><span class="n">${n}.</span><span class="dt">${shortDate(n)}</span><span class="lab">${esc(c.owner_name)}</span></div>`;
+    else if (p.is_priest) h += `<button class="cell free${today}" data-claim="${n}" title="${n}. nap – szabad"><span class="n">${n}.</span><span class="dt">${shortDate(n)}</span><span class="lab">+ Elvállalom</span></button>`;
+    else h += `<div class="cell free nohover${today}" title="${n}. nap – szabad"><span class="n">${n}.</span><span class="dt">${shortDate(n)}</span><span class="lab">Szabad</span></div>`;
+  }
+  h += `</div><div class="legend">
+    <span><i class="sw" style="border-color:var(--orange)"></i>Az én napom</span>
+    <span><i class="sw" style="background:#eef7f1;border-color:var(--green)"></i>Megjelent</span>
+    <span><i class="sw" style="background:#fff3ec;border-color:var(--orange)"></i>Időzítve, 6:00-kor jelenik meg</span>
+    <span><i class="sw" style="background:repeating-linear-gradient(135deg,#fafafa 0 4px,#ececec 4px 8px)"></i>Másik atyáé</span>
+    <span><i class="sw" style="border-style:dashed"></i>Szabad</span>
+    <span><i class="sw" style="outline:3px solid var(--black);outline-offset:-2px"></i>Ma</span>
+  </div></div></section>`;
+  if (p.is_admin) h += renderAdmin();
+  app.innerHTML = h;
+
+  app.querySelectorAll('[data-open]').forEach(b => b.onclick = () => location.hash = '#nap-' + b.dataset.open);
+  app.querySelectorAll('[data-claim]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.claim;
+    ask(`Elvállalod a ${n}. napot?`, `${longDate(n)} – ezen a napon reggel 6 órakor a te elmélkedésed jelenik meg. Ha meggondolod magad, később leadhatod.`, 'Elvállalom', () => guard(async () => {
+      try { await rpc('refl_claim', { p_day: n }); }
+      catch (e) { await reloadCal(); renderCal(); throw e; }
+      await reloadCal(); location.hash = '#nap-' + n; toast(`A ${n}. nap a tiéd. Kezdheted az írást!`);
+    }));
+  });
+  if (p.is_admin) bindAdmin();
+}
+
+// ---------- admin rész ----------
+function renderAdmin() {
+  const priests = S.profiles.filter(x => x.is_priest);
+  const opts = (sel) => `<option value="">— szabad —</option>` + priests.map(x => `<option value="${x.id}"${x.id === sel ? ' selected' : ''}>${esc(x.display_name)}</option>`).join('');
+  let h = `<section class="sec admin"><div class="sec-h"><h2>Admin</h2><span class="muted">Ezt csak te látod.</span></div>
+  <div class="admin-grid">
+    <div class="panel">
+      <h3>Atyák</h3>
+      <p class="muted small">Akinél be van pipálva, az elmélkedést írhat. Az atyáknak előbb regisztrálniuk kell a weblapon.</p>
+      <input class="search" id="ad-q" placeholder="Név keresése…" autocomplete="off">
+      <div class="plist" id="ad-plist"></div>
+    </div>
+    <div class="panel">
+      <h3>Beállítások</h3>
+      <label class="switch"><input type="checkbox" id="ad-author" ${S.settings.show_reflection_author ? 'checked' : ''}><span>A szerző neve jelenjen meg az elmélkedés alatt</span></label>
+      <p class="muted small">A megjelenés időpontja a kihívás kezdőnapjából számolódik (1. nap = ${longDate(1)}), mindig reggel 6:00-kor. A kezdőnapot a Követő admin menüjében lehet átírni.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <h3>Napok kiosztása</h3>
+    <p class="muted small">Itt bármelyik napot kioszthatod vagy átadhatod egy másik atyának. A szöveg az új atyánál marad meg.</p>
+    <div class="assign">`;
+  for (const c of S.cal) {
+    const s = stateOf(c.day);
+    h += `<div class="arow"><span class="an">${c.day}. nap<span class="ad">${shortDate(c.day)}</span></span>
+      <span class="as">${c.owner ? pill(s) : ''}</span>
+      <select data-assign="${c.day}" aria-label="${c.day}. nap atyja">${opts(c.owner)}</select></div>`;
+  }
+  return h + '</div></div></section>';
+}
+function renderPList(q = '') {
+  const qq = q.trim().toLowerCase();
+  const list = S.profiles.filter(x => !qq || (x.display_name || '').toLowerCase().includes(qq))
+    .sort((a, b) => (b.is_priest - a.is_priest) || (a.display_name || '').localeCompare(b.display_name || '', 'hu'));
+  document.getElementById('ad-plist').innerHTML = list.slice(0, 60).map(x =>
+    `<label class="prow"><input type="checkbox" data-priest="${x.id}" ${x.is_priest ? 'checked' : ''}><span>${esc(x.display_name)}</span>${x.is_admin ? '<span class="muted small">admin</span>' : ''}</label>`).join('')
+    || '<p class="muted small">Nincs találat.</p>';
+  document.querySelectorAll('[data-priest]').forEach(cb => cb.onchange = () => guard(async () => {
+    try { await api('rpc/admin_set_priest', { method: 'POST', body: { p_profile: cb.dataset.priest, p_value: cb.checked } }); }
+    catch (e) { cb.checked = !cb.checked; throw e; }
+    await reloadProfiles(); toast(cb.checked ? 'Atya jog megadva.' : 'Atya jog elvéve.');
+    const q2 = document.getElementById('ad-q').value; renderCal(); document.getElementById('ad-q').value = q2; renderPList(q2);
+  }));
+}
+function bindAdmin() {
+  renderPList();
+  document.getElementById('ad-q').oninput = (e) => renderPList(e.target.value);
+  document.getElementById('ad-author').onchange = (e) => guard(async () => {
+    try { await rpc('admin_set_show_author', { p_value: e.target.checked }); }
+    catch (err) { e.target.checked = !e.target.checked; throw err; }
+    S.settings.show_reflection_author = e.target.checked;
+    toast(e.target.checked ? 'A szerző neve mostantól megjelenik.' : 'A szerző neve nem jelenik meg.');
+  });
+  document.querySelectorAll('[data-assign]').forEach(sel => sel.onchange = () => {
+    const n = +sel.dataset.assign, to = sel.value || null, c = calOf(n);
+    const go = () => guard(async () => {
+      try { await rpc('refl_admin_assign', { p_day: n, p_owner: to }); }
+      catch (e) { sel.value = c.owner || ''; throw e; }
+      await reloadCal(); renderCal(); toast(to ? `A ${n}. nap kiosztva.` : `A ${n}. nap újra szabad.`);
+    });
+    const hasText = S.rows[n] && (S.rows[n].ige || S.rows[n].szentiras || S.rows[n].gondolatok);
+    if (!to && hasText) ask(`Felszabadítod a ${n}. napot?`, 'A napra már megírt szöveg törlődik.', 'Felszabadítom', go);
+    else go();
+    if (!to && hasText) sel.value = c.owner || '';
+  });
+}
+
+// =====================================================================
+//  SZERKESZTŐ NÉZET
+// =====================================================================
+let saveTimer = null, saving = false, dirty = false;
+const draftKey = (n) => 'szak_elm_draft_' + CONFIG.CHALLENGE_ID + '_' + n;
+const paras = (t) => (t || '').split('\n').map(x => x.trim()).filter(Boolean).map(x => `<p>${esc(x)}</p>`).join('');
+const words = (t) => ((t || '').trim().match(/\S+/g) || []).length;
+const val = (id) => document.getElementById(id).value;
+const hasPending = (r) => r && r.status === 'kesz' && r.pub_ige != null && (r.ige !== r.pub_ige || r.szentiras !== r.pub_szentiras || r.gondolatok !== r.pub_gondolatok);
+
+function renderEd(n) {
+  const c = calOf(n);
+  if (!c || !canEdit(n)) { location.hash = ''; return; }
+  const r = S.rows[n] || { ige: '', szentiras: '', gondolatok: '', status: 'ures' };
+  // helyben maradt, el nem mentett vázlat visszaállítása (pl. lejárt belépés vagy hálózati hiba után)
+  const draft = store.get(draftKey(n));
+  let restored = false;
+  if (draft && (draft.ige !== r.ige || draft.szentiras !== r.szentiras || draft.gondolatok !== r.gondolatok)) {
+    Object.assign(r, { ige: draft.ige, szentiras: draft.szentiras, gondolatok: draft.gondolatok }); restored = true;
+  } else store.del(draftKey(n));
+  S.rows[n] = r;
+  const other = !isMine(n);
+  app.innerHTML = `
+  <a class="back" href="#">← Vissza a napokhoz</a>
+  <div class="ed-head"><h1>${n}. nap</h1><span class="date">${longDate(n)}</span><span id="pill"></span></div>
+  ${other ? `<div class="box sched" style="margin-bottom:18px"><p style="margin:0">Adminként <strong>${esc(c.owner_name)}</strong> szövegét szerkeszted.</p></div>` : ''}
+  <div class="tabs"><button data-tab="edit">Szerkesztés</button><button data-tab="preview">Előnézet</button></div>
+  <div class="ed" data-tab="${S.tab}">
+    <div class="panel">
+      <div class="field"><label for="f-ige">Igehely</label><p class="hint">Például: Lk 1, 24-38</p>
+        <input id="f-ige" value="${esc(r.ige)}" placeholder="Könyv fejezet, versek" autocomplete="off" maxlength="200"></div>
+      <div class="field"><label for="f-szent">Szentírási szöveg</label><p class="hint">Másold be a napi szakaszt. Új bekezdéshez nyomj Entert. Dőlt betűvel fog megjelenni.</p>
+        <textarea id="f-szent" placeholder="A szentírási részlet…" maxlength="20000">${esc(r.szentiras)}</textarea></div>
+      <div class="field"><label for="f-gond">Gondolatok</label><p class="hint">A saját elmélkedésed. Új bekezdéshez nyomj Entert.</p>
+        <textarea id="f-gond" class="big" placeholder="Az elmélkedés szövege…" maxlength="20000">${esc(r.gondolatok)}</textarea><div class="count" id="count"></div></div>
+      <div class="savebar" id="savebar"></div>
+      <div id="actions"></div>
+    </div>
+    <div class="pv-wrap">
+      <div class="pv-label"><span class="eyebrow">Előnézet – így látják az olvasók</span></div>
+      <div class="pv"><div class="pv-mast"><h2>Napi elmélkedés</h2><span>Egy tized az évből az Istenért, önmagunkért, családunkért!</span></div><div class="pv-body" id="pv"></div></div>
+    </div>
+  </div>`;
+  const ed = app.querySelector('.ed');
+  app.querySelectorAll('.tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.tab === S.tab);
+    b.onclick = () => { S.tab = b.dataset.tab; ed.dataset.tab = S.tab; app.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b)); };
+  });
+  ['f-ige', 'f-szent', 'f-gond'].forEach(id => document.getElementById(id).addEventListener('input', () => onInput(n)));
+  S.lastSaved = null; dirty = false;
+  paint(n); window.scrollTo(0, 0);
+  if (restored) { dirty = true; saveNow(n).then(ok => ok && toast('Visszaállítottam a legutóbb el nem mentett szövegedet.')); }
+}
+
+function onInput(n) {
+  const r = S.rows[n];
+  Object.assign(r, { ige: val('f-ige'), szentiras: val('f-szent'), gondolatok: val('f-gond') });
+  store.set(draftKey(n), { ige: r.ige, szentiras: r.szentiras, gondolatok: r.gondolatok, t: Date.now() });
+  dirty = true;
+  document.getElementById('savebar').innerHTML = '<span>Mentés…</span>';
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => saveNow(n), 1200);
+  paintPreview(n); paintActions(n);
+}
+
+async function saveNow(n) {
+  clearTimeout(saveTimer);
+  if (!dirty) return true;
+  if (saving) { saveTimer = setTimeout(() => saveNow(n), 400); return false; }
+  saving = true;
+  const r = S.rows[n], sent = { ige: r.ige, szentiras: r.szentiras, gondolatok: r.gondolatok };
+  try {
+    await guard(() => rpc('refl_save', { p_day: n, p_ige: sent.ige, p_szentiras: sent.szentiras, p_gondolatok: sent.gondolatok }));
+    if (r.status === 'ures') r.status = 'piszkozat';
+    if (r.status === 'kesz' && stateOf(n) === 'idozitve') Object.assign(r, { pub_ige: sent.ige, pub_szentiras: sent.szentiras, pub_gondolatok: sent.gondolatok });
+    if (r.ige === sent.ige && r.szentiras === sent.szentiras && r.gondolatok === sent.gondolatok) { dirty = false; store.del(draftKey(n)); }
+    S.lastSaved = new Date();
+    if (S.view === 'ed' && S.day === n) paint(n);
+    return true;
+  } catch (e) {
+    const sb = document.getElementById('savebar');
+    if (sb) sb.innerHTML = '<span class="bad">Nem sikerült menteni. A szöveged megmaradt ezen a gépen – próbáld újra pár perc múlva.</span>';
+    return false;
+  } finally { saving = false; }
+}
+
+function paint(n) {
+  const s = stateOf(n);
+  document.getElementById('pill').innerHTML = pill(s);
+  const t = S.lastSaved, r = S.rows[n];
+  document.getElementById('savebar').innerHTML = t
+    ? `<span class="ok">✓</span><span>${hasPending(r) && s === 'megjelent' ? 'Javítás elmentve, de még nincs közzétéve' : 'Automatikusan mentve'} · ${pad(t.getHours())}:${pad(t.getMinutes())}</span>`
+    : '<span>Minden változtatás automatikusan mentődik.</span>';
+  paintActions(n); paintPreview(n);
+}
+
+function paintActions(n) {
+  const r = S.rows[n], s = stateOf(n);
+  const miss = []; if (!r.ige.trim()) miss.push('igehely'); if (!r.szentiras.trim()) miss.push('szentírási szöveg'); if (!r.gondolatok.trim()) miss.push('gondolatok');
+  const missHtml = miss.length ? `<div class="missing">Még hiányzik: ${miss.join(', ')}.</div>` : '';
+  const when = `${longDate(n)}, reggel 6:00`;
+  let a = '';
+  if (s === 'ures' || s === 'piszkozat') {
+    a = `<div class="box"><p><strong>Ha kész vagy, jelezd egy gombnyomással.</strong><br>Az elmélkedés magától jelenik meg: <strong>${when}</strong>. Addig bármikor javíthatsz rajta.</p>
+      <div class="row"><button class="btn" id="a-done" ${miss.length ? 'disabled' : ''}>Kész, megjelenhet</button></div>${missHtml}</div>
+      <div class="release"><button class="linkbtn" id="a-release">${isMine(n) ? 'Mégsem vállalom ezt a napot' : 'Nap felszabadítása'}</button></div>`;
+  } else if (s === 'idozitve') {
+    a = `<div class="box sched"><p><strong>Időzítve.</strong> Megjelenik: <strong>${when}</strong>.<br>A megjelenésig bármit javíthatsz, a változtatások automatikusan mentődnek.</p>
+      <div class="row"><button class="btn ghost small" id="a-undo">Visszaveszem piszkozatba</button></div>
+      ${miss.length ? `<div class="missing">Figyelem: üres mező is van (${miss.join(', ')}). Töltsd ki 6:00 előtt!</div>` : ''}</div>`;
+  } else if (s === 'megjelent') {
+    a = hasPending(r)
+      ? `<div class="box sched"><p><strong>Javítottál a már megjelent szövegen.</strong><br>Az olvasók még a korábbi változatot látják. Ha közzéteszed, azonnal a javított jelenik meg.</p>
+          <div class="row"><button class="btn" id="a-pub" ${miss.length ? 'disabled' : ''}>Javítás közzététele</button><button class="btn ghost small" id="a-drop">Javítás elvetése</button></div>${missHtml}</div>`
+      : `<div class="box good"><p><strong>Megjelent</strong> ${siteDate(n)} reggel 6:00-kor.<br>Ha elírást találsz, javítsd a mezőkben, majd tedd közzé a javítást.</p></div>`;
+  } else {
+    a = `<div class="box warn"><p><strong>Ez a nap már elmúlt, és az elmélkedés nem jelent meg.</strong><br>Ha most befejezed, azonnal megjelenik.</p>
+      <div class="row"><button class="btn" id="a-done" ${miss.length ? 'disabled' : ''}>Befejezem, jelenjen meg most</button></div>${missHtml}</div>`;
+  }
+  document.getElementById('actions').innerHTML = a;
+  const on = (id, f) => { const b = document.getElementById(id); if (b) b.onclick = () => { b.disabled = true; Promise.resolve(f()).finally(() => { if (document.body.contains(b)) b.disabled = false; }); }; };
+  on('a-done', async () => {
+    if (!(await saveNow(n))) return;
+    await guard(() => rpc('refl_ready', { p_day: n })).catch(() => null);
+    await refreshRow(n);
+    const st = stateOf(n);
+    if (st === 'megjelent') toast('Megjelent az oldalon.'); else if (st === 'idozitve') toast(`Köszönjük! Megjelenik: ${shortDate(n)} reggel 6:00-kor.`);
+  });
+  on('a-undo', async () => {
+    await guard(() => rpc('refl_unready', { p_day: n })).catch(() => null);
+    await refreshRow(n); toast('Visszakerült piszkozatba – így nem jelenik meg, amíg újra nem jelzed, hogy kész.');
+  });
+  on('a-pub', async () => {
+    if (!(await saveNow(n))) return;
+    await guard(() => rpc('refl_publish_fix', { p_day: n })).catch(() => null);
+    await refreshRow(n); toast('A javítás megjelent az oldalon.');
+  });
+  on('a-drop', async () => ask('Elveted a javítást?', 'A mezőkbe visszakerül a már megjelent szöveg.', 'Elvetem', () => guard(async () => {
+    clearTimeout(saveTimer); dirty = false;
+    await rpc('refl_discard_fix', { p_day: n }); store.del(draftKey(n));
+    await reloadCal(); renderEd(n); toast('A javítást elvetetted.');
+  })));
+  on('a-release', async () => {
+    const hasText = r.ige || r.szentiras || r.gondolatok;
+    ask(isMine(n) ? `Leadod a ${n}. napot?` : `Felszabadítod a ${n}. napot?`,
+      (hasText ? 'Az eddig megírt szöveg törlődik, és a nap ' : 'A nap ') + 'újra szabad lesz a többi atya számára.', isMine(n) ? 'Leadom' : 'Felszabadítom',
+      () => guard(async () => {
+        clearTimeout(saveTimer); dirty = false; store.del(draftKey(n));
+        if (isMine(n)) await rpc('refl_release', { p_day: n }); else await rpc('refl_admin_assign', { p_day: n, p_owner: null });
+        await reloadCal(); location.hash = ''; toast(`A ${n}. nap újra szabad.`);
+      }));
+  });
+  const w = words(r.gondolatok);
+  document.getElementById('count').textContent = w ? `${w} szó · kb. ${Math.max(1, Math.round((w + words(r.szentiras)) / 180))} perc olvasás` : '';
+}
+
+async function refreshRow(n) {
+  try { await guard(reloadCal); } catch { return; }
+  if (S.view === 'ed' && S.day === n) paint(n);
+}
+
+function paintPreview(n) {
+  const r = S.rows[n], c = calOf(n);
+  document.getElementById('pv').innerHTML = `
+    <div class="pv-nap">${n}. nap</div><div class="pv-date">${siteDate(n)}</div>
+    ${r.ige.trim() ? `<div class="pv-ige">${esc(r.ige)}</div>` : '<div class="pv-ige pv-empty">Igehely</div>'}
+    <div class="pv-text pv-szent">${paras(r.szentiras) || '<p class="pv-empty">A szentírási szöveg itt jelenik meg.</p>'}</div>
+    <div class="pv-cim">Gondolatok</div>
+    <div class="pv-text">${paras(r.gondolatok) || '<p class="pv-empty">A gondolataid itt jelennek meg.</p>'}</div>
+    ${S.settings.show_reflection_author ? `<p class="pv-szerzo">${esc(c.owner_name)}</p>` : ''}`;
+}
+
+// =====================================================================
+//  ÚTVÁLASZTÁS ÉS INDULÁS
+// =====================================================================
+function renderNoAccess() {
+  app.innerHTML = `<div class="panel narrow"><h2>Ez az oldal az elmélkedést író atyáknak készült.</h2>
+    <p>Be vagy lépve <strong>${esc(S.profile.display_name)}</strong> néven, de ehhez a fiókhoz még nincs atya jogosultság. Ha atya vagy, szólj a szervezőknek, és megadják.</p>
+    <div class="row"><a class="btn" href="${CONFIG.SITE_URL}">Vissza a főoldalra</a></div></div>`;
+}
+async function route() {
+  if (!S.profile) return;
+  if (!S.profile.is_priest && !S.profile.is_admin) { renderNoAccess(); return; }
+  if (S.view === 'ed' && dirty) await saveNow(S.day);
+  const m = location.hash.match(/^#nap-(\d+)$/);
+  if (m) { S.view = 'ed'; S.day = +m[1]; renderEd(S.day); }
+  else { S.view = 'cal'; S.day = null; renderCal(); window.scrollTo(0, 0); }
+}
+window.addEventListener('hashchange', route);
+window.addEventListener('beforeunload', (e) => { if (dirty) { if (S.view === 'ed') saveNow(S.day); e.preventDefault(); e.returnValue = ''; } });
+// percenként frissítjük az állapotokat (pl. 6:00-kor „Időzítve” → „Megjelent”)
+setInterval(() => { if (!S.profile || !S.cal.length) return; if (S.view === 'ed') { if (!document.activeElement || !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) paint(S.day); else document.getElementById('pill').innerHTML = pill(stateOf(S.day)); } else if (!document.querySelector('.admin :focus')) renderCal(); }, 60000);
+
+(async function init() {
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.has('code') || params.has('error')) {
+      S.session = await finishLogin(params);
+    } else {
+      // Minden megnyitáskor az Orchardtól kérdezzük meg, ki van belépve
+      await startLogin();
+      return;
+    }
+    renderSplash('Betöltés…');
+    await loadAll();
+    renderWho();
+    route();
+  } catch (e) {
+    if (e instanceof AuthExpired) { await startLogin(); return; }
+    console.error(e);
+    renderError('Nem sikerült betölteni a szerkesztőt.', e.message);
+  }
+})();
+</script>
+</body>
+</html>
